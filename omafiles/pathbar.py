@@ -4,7 +4,7 @@ import os
 
 from gi.repository import Gdk, Gio, GLib, GObject, Gtk
 
-from nocto.util import HOME, display_name_for, location_icon_name, parse_location
+from omafiles.util import HOME, display_name_for, location_icon_name, parse_location
 
 
 def _chain(gfile):
@@ -42,7 +42,7 @@ class CrumbBox(Gtk.Widget):
     """Lays crumbs out left-to-right, but anchors the current folder to the right
     edge: leading ancestors that don't fit are hidden instead of squashed."""
 
-    __gtype_name__ = "NoctoCrumbBox"
+    __gtype_name__ = "OmafilesCrumbBox"
 
     def __init__(self):
         super().__init__(hexpand=True, valign=Gtk.Align.CENTER)
@@ -99,7 +99,7 @@ class CrumbBox(Gtk.Widget):
 
 
 class PathBar(Gtk.Stack):
-    __gtype_name__ = "NoctoPathBar"
+    __gtype_name__ = "OmafilesPathBar"
     __gsignals__ = {
         "navigate": (GObject.SignalFlags.RUN_FIRST, None, (object,)),
         "open-location": (GObject.SignalFlags.RUN_FIRST, None, (object, str)),
@@ -117,7 +117,7 @@ class PathBar(Gtk.Stack):
         # crumbs
         self.crumb_box = CrumbBox()
         crumbs = Gtk.Box(hexpand=True)
-        crumbs.add_css_class("nocto-pathbar")
+        crumbs.add_css_class("omafiles-pathbar")
         crumbs.append(self.crumb_box)
         edit = Gtk.Button(icon_name="document-edit-symbolic", tooltip_text="Edit Location (Ctrl+L)",
                           valign=Gtk.Align.CENTER, focus_on_click=False)
@@ -142,13 +142,13 @@ class PathBar(Gtk.Stack):
         focus.connect("leave", lambda *_: GLib.timeout_add(150, self._maybe_stop_editing))
         self.entry.add_controller(focus)
         entry_box = Gtk.Box(hexpand=True)
-        entry_box.add_css_class("nocto-pathbar")
+        entry_box.add_css_class("omafiles-pathbar")
         entry_box.append(self.entry)
         self.add_named(entry_box, "entry")
 
         # search
         self.search = Gtk.SearchEntry(hexpand=True, placeholder_text="Search files in this folder")
-        self.search.add_css_class("nocto-search")
+        self.search.add_css_class("omafiles-search")
         self.search.set_search_delay(220)
         self.search.connect("search-changed", lambda e: self.emit("search-changed", e.get_text()))
         self.search.connect("stop-search", lambda *_: self.emit("search-stopped"))

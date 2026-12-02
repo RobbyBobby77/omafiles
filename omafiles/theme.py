@@ -8,7 +8,7 @@ import tomllib
 
 from gi.repository import Adw, Gdk, Gio, GLib, GObject, Gtk
 
-from nocto.settings import config_dir
+from omafiles.settings import config_dir
 
 PALETTE_PATH = os.path.join(config_dir(), "palette.json")
 STYLE_PATH = os.path.join(os.path.dirname(__file__), "style.css")
@@ -69,7 +69,7 @@ def _omarchy_palette(theme_dir):
 
 
 class ThemeManager(GObject.Object):
-    __gtype_name__ = "NoctoThemeManager"
+    __gtype_name__ = "OmafilesThemeManager"
     __gsignals__ = {"changed": (GObject.SignalFlags.RUN_FIRST, None, ())}
 
     def __init__(self):
@@ -223,27 +223,27 @@ class ThemeManager(GObject.Object):
             f"  --shade-color: {shade};",
             f"  --border-color: {_rgba(c('outline'), 0.25)};",
             # Palette roles used by style.css
-            f"  --nocto-primary: {c('primary')};",
-            f"  --nocto-on-primary: {c('on_primary')};",
-            f"  --nocto-primary-container: {c('primary_container')};",
-            f"  --nocto-on-primary-container: {c('on_primary_container')};",
-            f"  --nocto-secondary: {c('secondary')};",
-            f"  --nocto-secondary-container: {c('secondary_container')};",
-            f"  --nocto-on-secondary-container: {c('on_secondary_container')};",
-            f"  --nocto-tertiary: {c('tertiary')};",
-            f"  --nocto-surface: {c('surface')};",
-            f"  --nocto-on-surface: {c('on_surface')};",
-            f"  --nocto-on-surface-variant: {c('on_surface_variant')};",
-            f"  --nocto-surface-container-lowest: {c('surface_container_lowest')};",
-            f"  --nocto-surface-container-low: {c('surface_container_low')};",
-            f"  --nocto-surface-container: {c('surface_container')};",
-            f"  --nocto-surface-container-high: {c('surface_container_high')};",
-            f"  --nocto-surface-container-highest: {c('surface_container_highest')};",
-            f"  --nocto-outline: {c('outline')};",
-            f"  --nocto-outline-variant: {c('outline_variant')};",
-            f"  --nocto-hover: {_rgba(c('on_surface'), 0.08)};",
-            f"  --nocto-selection: {_rgba(c('primary'), 0.22)};",
-            f"  --nocto-selection-strong: {_rgba(c('primary'), 0.34)};",
+            f"  --omafiles-primary: {c('primary')};",
+            f"  --omafiles-on-primary: {c('on_primary')};",
+            f"  --omafiles-primary-container: {c('primary_container')};",
+            f"  --omafiles-on-primary-container: {c('on_primary_container')};",
+            f"  --omafiles-secondary: {c('secondary')};",
+            f"  --omafiles-secondary-container: {c('secondary_container')};",
+            f"  --omafiles-on-secondary-container: {c('on_secondary_container')};",
+            f"  --omafiles-tertiary: {c('tertiary')};",
+            f"  --omafiles-surface: {c('surface')};",
+            f"  --omafiles-on-surface: {c('on_surface')};",
+            f"  --omafiles-on-surface-variant: {c('on_surface_variant')};",
+            f"  --omafiles-surface-container-lowest: {c('surface_container_lowest')};",
+            f"  --omafiles-surface-container-low: {c('surface_container_low')};",
+            f"  --omafiles-surface-container: {c('surface_container')};",
+            f"  --omafiles-surface-container-high: {c('surface_container_high')};",
+            f"  --omafiles-surface-container-highest: {c('surface_container_highest')};",
+            f"  --omafiles-outline: {c('outline')};",
+            f"  --omafiles-outline-variant: {c('outline_variant')};",
+            f"  --omafiles-hover: {_rgba(c('on_surface'), 0.08)};",
+            f"  --omafiles-selection: {_rgba(c('primary'), 0.22)};",
+            f"  --omafiles-selection-strong: {_rgba(c('primary'), 0.34)};",
             "}",
         ]
         return "\n".join(lines)

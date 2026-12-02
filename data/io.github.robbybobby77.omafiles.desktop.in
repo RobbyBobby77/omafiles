@@ -1,14 +1,14 @@
 [Desktop Entry]
 Type=Application
-Name=Nocto
+Name=Omafiles
 GenericName=File Manager
 Comment=Browse and manage files
 Exec=@LAUNCHER@ %U
-Icon=io.github.nocto.Files
+Icon=io.github.robbybobby77.omafiles
 Terminal=false
 StartupNotify=true
 Categories=GTK;System;FileTools;FileManager;Core;
-MimeType=inode/directory;application/x-gnome-saved-search;
+MimeType=inode/directory;
 Keywords=folder;files;manager;explorer;browse;disk;filesystem;nautilus;
 Actions=new-window;
 

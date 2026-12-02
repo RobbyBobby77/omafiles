@@ -1,15 +1,15 @@
 <img src="assets/icon.svg" width="64" height="64" alt="">
 
-# Nocto
+# Omafiles
 
 A keyboard-friendly GTK4/libadwaita file manager for **Omarchy** and **niri + Noctalia**.
-Nocto follows the active desktop palette live, including window colors, accents, and folder icons.
+Omafiles follows the active desktop palette live, including window colors, accents, and folder icons.
 
 ## Install
 
 ```sh
-git clone https://github.com/RobbyBobby77/nocto.git
-cd nocto
+git clone https://github.com/RobbyBobby77/omafiles.git
+cd omafiles
 ./install.sh
 ```
 
@@ -17,9 +17,9 @@ Requirements on Arch: Python 3.11+, `python-gobject`, `gtk4`, `libadwaita`,
 `gnome-desktop-4` (thumbnails), `gvfs` (trash, recent, network, MTP), `libarchive` (`bsdtar`).
 Optional: `poppler-glib` (PDF preview), `gst-plugins-good` (video/audio preview).
 
-On Omarchy with Lua-based Hyprland configuration, the installer sets Nocto as the folder handler
+On Omarchy with Lua-based Hyprland configuration, the installer sets Omafiles as the folder handler
 and adds overrides to `~/.config/hypr/bindings.lua` for `Super+Shift+F` (home) and
-`Super+Alt+Shift+F` (active terminal directory, with home as a fallback). Nocto also appears in
+`Super+Alt+Shift+F` (active terminal directory, with home as a fallback). Omafiles also appears in
 the app launcher and handles “Show in Folder” requests over D-Bus. The installer keeps a backup of
 any bindings file it edits.
 
@@ -28,9 +28,15 @@ template when Noctalia is available.
 
 Use `./install.sh --dev` to link this checkout for development, `--no-omarchy` to keep your
 Omarchy shortcuts as they are, or `--no-default` for an app-only install. Run `./uninstall.sh`
-from the checkout to remove Nocto and restore the previous folder association and shortcuts.
+from the checkout to remove Omafiles and restore the previous folder association and shortcuts.
 
 Keep Nautilus installed if your desktop portal uses it for Open and Save dialogs.
+
+## Moving from Nocto
+
+Close Nocto and run `./uninstall.sh` from your Nocto checkout to release its folder handler and
+shortcuts. To keep your preferences, copy `~/.config/nocto/settings.json` into
+`~/.config/omafiles/` if it exists. Then run `./install.sh` from the Omafiles checkout.
 
 ## Features
 
@@ -82,26 +88,26 @@ Keep Nautilus installed if your desktop portal uses it for Open and Save dialogs
 
 ## How the theming works
 
-On Omarchy, Nocto watches `~/.local/state/omarchy/current/theme/colors.toml` for changes, including
-when Omarchy swaps the entire theme directory. On Noctalia, Nocto watches the generated
-`~/.config/nocto/palette.json`. Without a desktop palette, Nocto uses libadwaita and follows the
+On Omarchy, Omafiles watches `~/.local/state/omarchy/current/theme/colors.toml` for changes, including
+when Omarchy swaps the entire theme directory. On Noctalia, Omafiles watches the generated
+`~/.config/omafiles/palette.json`. Without a desktop palette, Omafiles uses libadwaita and follows the
 system color scheme.
 
-Settings live in `~/.config/nocto/settings.json` (e.g. set `"terminal": "kitty --directory {}"` to
+Settings live in `~/.config/omafiles/settings.json` (e.g. set `"terminal": "kitty --directory {}"` to
 choose the terminal for *Open in Terminal*; otherwise `$TERMINAL`, then the first installed terminal).
 
 ## Layout
 
 ```
-nocto/application.py   app, D-Bus FileManager1, clipboard, launching
-nocto/window.py        window, header bar, tabs, operations popover
-nocto/folder_view.py   directory loading/monitoring, grid + list views, menus, DnD, search
-nocto/fileops.py       threaded copy/move/trash/delete/restore/compress/extract + undo
-nocto/sidebar.py       places, bookmarks, devices
-nocto/pathbar.py       breadcrumbs, location entry, search field
-nocto/dialogs.py       rename/new, batch rename, open-with, properties
-nocto/preview.py       spacebar quick preview
-nocto/theme.py         Omarchy and Noctalia palettes → CSS
-nocto/folder_icons.py  palette-tinted folder icons
-nocto/thumbnails.py    background thumbnail loading
+omafiles/application.py   app, D-Bus FileManager1, clipboard, launching
+omafiles/window.py        window, header bar, tabs, operations popover
+omafiles/folder_view.py   directory loading/monitoring, grid + list views, menus, DnD, search
+omafiles/fileops.py       threaded copy/move/trash/delete/restore/compress/extract + undo
+omafiles/sidebar.py       places, bookmarks, devices
+omafiles/pathbar.py       breadcrumbs, location entry, search field
+omafiles/dialogs.py       rename/new, batch rename, open-with, properties
+omafiles/preview.py       spacebar quick preview
+omafiles/theme.py         Omarchy and Noctalia palettes → CSS
+omafiles/folder_icons.py  palette-tinted folder icons
+omafiles/thumbnails.py    background thumbnail loading
 ```

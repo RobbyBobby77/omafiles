@@ -16,8 +16,8 @@ import gi
 gi.require_version("GdkPixbuf", "2.0")
 from gi.repository import Adw, Gdk, GdkPixbuf, Gio, GLib, Gtk, Pango  # noqa: E402
 
-from nocto.folder_icons import is_plain_dir  # noqa: E402
-from nocto.util import format_full_date, is_archive  # noqa: E402
+from omafiles.folder_icons import is_plain_dir  # noqa: E402
+from omafiles.util import format_full_date, is_archive  # noqa: E402
 
 try:
     gi.require_version("Poppler", "0.18")
@@ -57,14 +57,14 @@ def _media_hint():
         Gst.init(None)
         if Gst.ElementFactory.find("qtdemux") is None:
             return ("Playing media here needs the GStreamer “good” plugins.\n"
-                    "Install gst-plugins-good, then reopen Nocto.")
+                    "Install gst-plugins-good, then reopen Omafiles.")
     except (ValueError, ImportError, GLib.Error):
         pass
     return "This file can’t be played in the preview."
 
 
 class PreviewDialog(Adw.Dialog):
-    __gtype_name__ = "NoctoPreviewDialog"
+    __gtype_name__ = "OmafilesPreviewDialog"
 
     def __init__(self, app, view, position):
         super().__init__(content_width=960, content_height=720)
@@ -77,7 +77,7 @@ class PreviewDialog(Adw.Dialog):
         self._stream = None
         self._stream_handler = 0
         self._shown_gen = -1
-        self.add_css_class("nocto-preview")
+        self.add_css_class("omafiles-preview")
 
         toolbar = Adw.ToolbarView()
         header = Adw.HeaderBar()
@@ -115,14 +115,14 @@ class PreviewDialog(Adw.Dialog):
         # Centered: small images stay at their real size instead of being blown up.
         self.picture = Gtk.Picture(can_shrink=True, content_fit=Gtk.ContentFit.CONTAIN,
                                    halign=Gtk.Align.CENTER, valign=Gtk.Align.CENTER)
-        self.picture.add_css_class("nocto-preview-image")
+        self.picture.add_css_class("omafiles-preview-image")
         self.stack.add_named(self.picture, "image")
 
         # text / archive listing
         self.textview = Gtk.TextView(editable=False, cursor_visible=False, monospace=True,
                                      wrap_mode=Gtk.WrapMode.WORD_CHAR, top_margin=16,
                                      bottom_margin=16, left_margin=20, right_margin=20)
-        self.textview.add_css_class("nocto-preview-text")
+        self.textview.add_css_class("omafiles-preview-text")
         self.stack.add_named(Gtk.ScrolledWindow(child=self.textview), "text")
 
         # pdf pages
@@ -472,7 +472,7 @@ class PreviewDialog(Adw.Dialog):
 
     def _add_pdf_page(self, item, texture, total):
         pic = Gtk.Picture(paintable=texture, can_shrink=True, content_fit=Gtk.ContentFit.CONTAIN)
-        pic.add_css_class("nocto-preview-page")
+        pic.add_css_class("omafiles-preview-page")
         first = self.pages.get_first_child() is None
         self.pages.append(pic)
         if first:

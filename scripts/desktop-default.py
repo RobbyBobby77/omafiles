@@ -1,4 +1,4 @@
-"""Set and restore Nocto's folder default without replacing other MIME associations."""
+"""Set and restore the folder default without replacing other MIME associations."""
 
 import json
 import os
@@ -7,7 +7,7 @@ import sys
 
 from gi.repository import GLib
 
-APP = "io.github.nocto.Files.desktop"
+APP = "io.github.robbybobby77.omafiles.desktop"
 GROUP = "Default Applications"
 FOLDERS = "inode/directory"
 
@@ -45,23 +45,17 @@ def set_default(config, state, omarchy):
 
 def restore_default(config, state):
     saved = json.loads(state.read_text()) if state.exists() else {}
-    # Older versions wrote Nocto's folder and saved-search defaults here.
-    saved.setdefault("mimeapps.list", None)
     for filename, previous in saved.items():
         path = config / filename
         mimeapps = read_mimeapps(path)
-        changed = False
-        for mime_type in (FOLDERS, "application/x-gnome-saved-search"):
-            current = get_default(mimeapps, mime_type)
-            if current is None or current.rstrip(";") != APP:
-                continue
-            if mime_type == FOLDERS and previous is not None:
-                mimeapps.set_value(GROUP, mime_type, previous)
-            else:
-                mimeapps.remove_key(GROUP, mime_type)
-            changed = True
-        if changed:
-            mimeapps.save_to_file(str(path.resolve()))
+        current = get_default(mimeapps, FOLDERS)
+        if current is None or current.rstrip(";") != APP:
+            continue
+        if previous is None:
+            mimeapps.remove_key(GROUP, FOLDERS)
+        else:
+            mimeapps.set_value(GROUP, FOLDERS, previous)
+        mimeapps.save_to_file(str(path.resolve()))
 
 
 action, config_path, state_path, *args = sys.argv[1:]

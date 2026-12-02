@@ -1,4 +1,4 @@
-"""Nocto application: windows, D-Bus FileManager1, clipboard and launching."""
+"""Omafiles application: windows, D-Bus FileManager1, clipboard and launching."""
 
 import datetime
 import os
@@ -14,10 +14,10 @@ gi.require_version("Gdk", "4.0")
 
 from gi.repository import Adw, Gdk, Gio, GLib, GObject, Gtk  # noqa: E402
 
-from nocto import APP_ID, APP_NAME, VERSION  # noqa: E402
-from nocto.fileops import OperationManager  # noqa: E402
-from nocto.settings import Settings  # noqa: E402
-from nocto.sidebar import Bookmarks  # noqa: E402
+from omafiles import APP_ID, APP_NAME, VERSION  # noqa: E402
+from omafiles.fileops import OperationManager  # noqa: E402
+from omafiles.settings import Settings  # noqa: E402
+from omafiles.sidebar import Bookmarks  # noqa: E402
 
 FM1_XML = """
 <node>
@@ -42,7 +42,7 @@ GNOME_COPIED = "x-special/gnome-copied-files"
 KDE_CUT = "application/x-kde-cutselection"
 
 
-class NoctoApp(Adw.Application):
+class OmafilesApp(Adw.Application):
     def __init__(self):
         super().__init__(application_id=APP_ID,
                          flags=Gio.ApplicationFlags.HANDLES_OPEN)
@@ -56,15 +56,15 @@ class NoctoApp(Adw.Application):
     def do_startup(self):
         Adw.Application.do_startup(self)
         Gtk.Window.set_default_icon_name(APP_ID)
-        from nocto.theme import ThemeManager
-        from nocto.thumbnails import Thumbnailer
+        from omafiles.theme import ThemeManager
+        from omafiles.thumbnails import Thumbnailer
         self.settings = Settings()
         self.theme = ThemeManager()
         self.bookmarks = Bookmarks()
         self.ops = OperationManager(self)
         self.ops.connect("operation-finished", self._on_op_finished)
         self.thumbnailer = Thumbnailer()
-        from nocto.folder_icons import FolderIcons
+        from omafiles.folder_icons import FolderIcons
         self.folder_icons = FolderIcons(self.theme)
         self.clipboard = Gdk.Display.get_default().get_clipboard()
         self.clipboard.connect("changed", self._on_clipboard_changed)
@@ -90,7 +90,7 @@ class NoctoApp(Adw.Application):
     def do_dbus_register(self, connection, object_path):
         if not Adw.Application.do_dbus_register(self, connection, object_path):
             return False
-        if os.environ.get("NOCTO_NO_FM1"):
+        if os.environ.get("OMAFILES_NO_FM1"):
             return True
         try:
             node = Gio.DBusNodeInfo.new_for_xml(FM1_XML)
@@ -100,7 +100,7 @@ class NoctoApp(Adw.Application):
                 connection, "org.freedesktop.FileManager1",
                 Gio.BusNameOwnerFlags.REPLACE | Gio.BusNameOwnerFlags.ALLOW_REPLACEMENT, None, None)
         except GLib.Error as err:
-            print(f"nocto: FileManager1 unavailable: {err.message}", file=sys.stderr)
+            print(f"omafiles: FileManager1 unavailable: {err.message}", file=sys.stderr)
         return True
 
     def do_dbus_unregister(self, connection, object_path):
@@ -133,7 +133,7 @@ class NoctoApp(Adw.Application):
                 select.append(f)
             self.new_window(parents or None, select=select, startup_id=startup_id)
         elif method == "ShowItemProperties":
-            from nocto.dialogs import PropertiesDialog
+            from omafiles.dialogs import PropertiesDialog
             parent = files[0].get_parent() if files else None
             window = self.new_window([parent] if parent else None, select=files,
                                      startup_id=startup_id)
@@ -143,7 +143,7 @@ class NoctoApp(Adw.Application):
 
     # ---------------------------------------------------------- windows
     def new_window(self, locations=None, select=None, startup_id=None):
-        from nocto.window import Window
+        from omafiles.window import Window
         window = Window(self, locations, select=select)
         if startup_id:
             window.set_startup_id(startup_id)
@@ -202,7 +202,7 @@ class NoctoApp(Adw.Application):
             version=VERSION,
             comments="A keyboard-friendly file manager with live Omarchy and Noctalia themes.",
             license_type=Gtk.License.MIT_X11,
-            developer_name="Nocto contributors",
+            developer_name="Omafiles contributors",
         )
         about.present(self.get_active_window())
 
@@ -217,7 +217,7 @@ class NoctoApp(Adw.Application):
         dialog.present(parent or self.get_active_window())
 
     def empty_trash(self, parent):
-        from nocto.dialogs import confirm
+        from omafiles.dialogs import confirm
         confirm(parent, "Empty all items from Trash?",
                 "All items in the Trash will be permanently deleted.", "Empty Trash",
                 self.ops.empty_trash, destructive=True)
@@ -253,7 +253,7 @@ class NoctoApp(Adw.Application):
         for app_info, fs in groups.values():
             self.launch_with(app_info, fs, parent)
         if missing:
-            from nocto.dialogs import OpenWithDialog
+            from omafiles.dialogs import OpenWithDialog
             OpenWithDialog(self, [m[0] for m in missing], missing[0][1]).present(
                 parent or self.get_active_window())
 
@@ -367,7 +367,7 @@ class NoctoApp(Adw.Application):
             return
         if texture is None:
             return
-        from nocto.util import unique_child
+        from omafiles.util import unique_child
         stamp = datetime.datetime.now().strftime("%Y-%m-%d %H-%M-%S")
         target = unique_child(dest, f"Pasted image {stamp}.png")
         try:
@@ -395,7 +395,7 @@ class NoctoApp(Adw.Application):
             if op is not None:
                 op.select_view = weakref.ref(view)
             return
-        from nocto.util import unique_child
+        from omafiles.util import unique_child
         stamp = datetime.datetime.now().strftime("%Y-%m-%d %H-%M-%S")
         target = unique_child(dest, f"Pasted text {stamp}.txt")
         try:
@@ -408,5 +408,5 @@ class NoctoApp(Adw.Application):
 
 
 def main(argv):
-    app = NoctoApp()
+    app = OmafilesApp()
     return app.run(argv)

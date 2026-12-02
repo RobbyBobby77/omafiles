@@ -1,0 +1,388 @@
+/* Omafiles base stylesheet. Palette values come from theme.py;
+ * these defaults keep things sensible on plain libadwaita. */
+
+:root {
+  --omafiles-primary: var(--accent-bg-color);
+  --omafiles-on-primary: var(--accent-fg-color);
+  --omafiles-primary-container: color-mix(in srgb, var(--accent-bg-color) 35%, var(--window-bg-color));
+  --omafiles-on-primary-container: var(--window-fg-color);
+  --omafiles-secondary: var(--accent-color);
+  --omafiles-secondary-container: color-mix(in srgb, var(--accent-bg-color) 22%, var(--window-bg-color));
+  --omafiles-on-secondary-container: var(--window-fg-color);
+  --omafiles-tertiary: var(--accent-color);
+  --omafiles-surface: var(--window-bg-color);
+  --omafiles-on-surface: var(--window-fg-color);
+  --omafiles-on-surface-variant: color-mix(in srgb, var(--window-fg-color) 70%, transparent);
+  --omafiles-surface-container-lowest: var(--window-bg-color);
+  --omafiles-surface-container-low: var(--sidebar-bg-color);
+  --omafiles-surface-container: var(--card-bg-color);
+  --omafiles-surface-container-high: var(--popover-bg-color);
+  --omafiles-surface-container-highest: color-mix(in srgb, var(--window-fg-color) 14%, var(--window-bg-color));
+  --omafiles-outline: color-mix(in srgb, var(--window-fg-color) 45%, transparent);
+  --omafiles-outline-variant: color-mix(in srgb, var(--window-fg-color) 15%, transparent);
+  --omafiles-hover: color-mix(in srgb, var(--window-fg-color) 8%, transparent);
+  --omafiles-selection: color-mix(in srgb, var(--accent-bg-color) 22%, transparent);
+  --omafiles-selection-strong: color-mix(in srgb, var(--accent-bg-color) 34%, transparent);
+}
+
+/* ---------- Window chrome ---------- */
+
+.omafiles-window headerbar {
+  box-shadow: none;
+  background: var(--omafiles-surface);
+}
+
+.omafiles-window .content-pane headerbar {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+.omafiles-window .sidebar-pane,
+.omafiles-window .sidebar-pane headerbar {
+  background: var(--omafiles-surface-container-low);
+}
+
+.omafiles-brand {
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.omafiles-brand-icon {
+  color: var(--omafiles-primary);
+}
+
+/* ---------- Sidebar ---------- */
+
+.omafiles-sidebar {
+  background: transparent;
+  padding: 4px 8px 12px 8px;
+}
+
+.omafiles-sidebar row {
+  border-radius: 12px;
+  padding: 0;
+  margin: 1px 0;
+  min-height: 38px;
+}
+
+.omafiles-sidebar row:hover {
+  background: var(--omafiles-hover);
+}
+
+.omafiles-sidebar row.current {
+  background: var(--omafiles-secondary-container);
+  color: var(--omafiles-on-secondary-container);
+  font-weight: 600;
+}
+
+.omafiles-sidebar row.current image.row-icon {
+  color: var(--omafiles-primary);
+}
+
+.omafiles-sidebar row.drop-hover {
+  background: var(--omafiles-selection-strong);
+  box-shadow: inset 0 0 0 2px var(--omafiles-primary);
+}
+
+.omafiles-sidebar .section-header {
+  font-size: 0.78em;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  color: var(--omafiles-on-surface-variant);
+  margin: 14px 12px 4px 12px;
+}
+
+.omafiles-sidebar row .eject-button {
+  min-width: 28px;
+  min-height: 28px;
+  padding: 0;
+  border-radius: 999px;
+}
+
+.omafiles-sidebar levelbar.disk-usage trough {
+  min-height: 3px;
+  border-radius: 999px;
+}
+
+.omafiles-sidebar levelbar.disk-usage block.filled {
+  background: var(--omafiles-primary);
+  border-radius: 999px;
+}
+
+.omafiles-sidebar levelbar.disk-usage block.empty {
+  background: var(--omafiles-outline-variant);
+}
+
+/* ---------- Path bar ---------- */
+
+.omafiles-pathbar {
+  background: var(--omafiles-surface-container);
+  border-radius: 999px;
+  min-height: 36px;
+  padding: 0 4px;
+}
+
+.omafiles-pathbar button.crumb {
+  border-radius: 999px;
+  min-height: 28px;
+  padding: 0 10px;
+  font-weight: 500;
+  color: var(--omafiles-on-surface-variant);
+}
+
+.omafiles-pathbar button.crumb:hover {
+  background: var(--omafiles-hover);
+  color: var(--omafiles-on-surface);
+}
+
+.omafiles-pathbar button.crumb.current {
+  background: var(--omafiles-secondary-container);
+  color: var(--omafiles-on-secondary-container);
+  font-weight: 700;
+}
+
+.omafiles-pathbar button.crumb.drop-hover {
+  box-shadow: inset 0 0 0 2px var(--omafiles-primary);
+}
+
+.omafiles-pathbar .crumb-sep {
+  color: var(--omafiles-outline);
+  margin: 0 1px;
+}
+
+.omafiles-pathbar entry,
+.omafiles-pathbar entry:focus-within {
+  background: transparent;
+  box-shadow: none;
+  outline: none;
+  min-height: 34px;
+}
+
+entry.omafiles-search {
+  border-radius: 999px;
+  background: var(--omafiles-surface-container);
+  min-height: 36px;
+}
+
+/* ---------- Tabs ---------- */
+
+.omafiles-window tabbar .box {
+  background: var(--omafiles-surface);
+  box-shadow: none;
+  border-bottom: none;
+}
+
+.omafiles-window tabbar tab {
+  border-radius: 12px;
+}
+
+.omafiles-window tabbar tab:selected {
+  background: var(--omafiles-surface-container-high);
+}
+
+/* ---------- File views ---------- */
+
+.omafiles-view,
+.omafiles-view > columnview,
+.omafiles-view gridview,
+.omafiles-view columnview {
+  background: transparent;
+}
+
+gridview.omafiles-grid {
+  padding: 10px 14px 72px 14px;
+}
+
+gridview.omafiles-grid > child {
+  border-radius: 16px;
+  padding: 8px 6px 10px 6px;
+  margin: 3px;
+  background: transparent;
+}
+
+gridview.omafiles-grid > child:hover {
+  background: var(--omafiles-hover);
+}
+
+gridview.omafiles-grid > child:selected {
+  background: var(--omafiles-selection);
+  color: var(--omafiles-on-surface);
+}
+
+gridview.omafiles-grid > child:selected label.file-name {
+  background: var(--omafiles-primary);
+  color: var(--omafiles-on-primary);
+  border-radius: 8px;
+}
+
+gridview.omafiles-grid > child:focus-visible {
+  outline: 2px solid var(--omafiles-primary);
+  outline-offset: -2px;
+}
+
+label.file-name {
+  padding: 1px 6px;
+}
+
+.cell-drop-hover {
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 2px var(--omafiles-primary);
+  background: var(--omafiles-selection);
+}
+
+picture.thumbnail {
+  border-radius: 10px;
+}
+
+.thumbnail-frame {
+  border-radius: 10px;
+}
+
+.is-cut {
+  opacity: 0.45;
+}
+
+.is-hidden-file image,
+.is-hidden-file picture {
+  opacity: 0.6;
+}
+
+image.link-emblem {
+  background: var(--omafiles-surface-container-highest);
+  color: var(--omafiles-on-surface);
+  border-radius: 999px;
+  padding: 2px;
+  -gtk-icon-size: 12px;
+}
+
+columnview.omafiles-list {
+  padding: 4px 10px 72px 10px;
+}
+
+columnview.omafiles-list > header > row > button {
+  font-weight: 600;
+  font-size: 0.9em;
+  color: var(--omafiles-on-surface-variant);
+  border-radius: 10px;
+  margin: 2px;
+  background: transparent;
+  box-shadow: none;
+}
+
+columnview.omafiles-list > header > row > button:hover {
+  background: var(--omafiles-hover);
+}
+
+columnview.omafiles-list > listview > row {
+  border-radius: 10px;
+  margin: 1px 0;
+}
+
+columnview.omafiles-list > listview > row:hover {
+  background: var(--omafiles-hover);
+}
+
+columnview.omafiles-list > listview > row:selected {
+  background: var(--omafiles-selection-strong);
+  color: var(--omafiles-on-surface);
+}
+
+columnview.omafiles-list > listview > row > cell {
+  padding: 5px 8px;
+}
+
+.dim-cell {
+  color: var(--omafiles-on-surface-variant);
+  font-feature-settings: "tnum";
+}
+
+/* ---------- Floating status pill ---------- */
+
+.omafiles-status {
+  background: var(--omafiles-surface-container-highest);
+  color: var(--omafiles-on-surface);
+  border-radius: 999px;
+  padding: 6px 16px;
+  margin: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+  font-weight: 500;
+  font-feature-settings: "tnum";
+}
+
+.omafiles-loading {
+  margin: 12px;
+}
+
+/* ---------- Operations ---------- */
+
+.omafiles-ops-popover > contents {
+  padding: 8px;
+}
+
+.omafiles-op-row {
+  padding: 8px 6px;
+}
+
+.omafiles-op-row progressbar trough {
+  min-height: 6px;
+  border-radius: 999px;
+}
+
+.omafiles-op-row progressbar progress {
+  min-height: 6px;
+  border-radius: 999px;
+  background: var(--omafiles-primary);
+}
+
+button.omafiles-ops-button.active {
+  color: var(--omafiles-primary);
+}
+
+/* ---------- Dialogs ---------- */
+
+.omafiles-props-icon {
+  -gtk-icon-size: 96px;
+}
+
+.omafiles-app-row image {
+  -gtk-icon-size: 32px;
+}
+
+popover.menu > contents {
+  border-radius: 14px;
+}
+
+popover.menu modelbutton {
+  border-radius: 8px;
+}
+
+/* ---------- Quick preview ---------- */
+
+.omafiles-preview-image {
+  margin: 12px;
+}
+
+.omafiles-preview-text {
+  background: transparent;
+  font-size: 0.95em;
+}
+
+.omafiles-preview-page {
+  border-radius: 6px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+
+/* ---------- Batch rename ---------- */
+
+button.pill-token {
+  border-radius: 999px;
+  padding: 2px 12px;
+  min-height: 28px;
+  font-size: 0.9em;
+  background: var(--omafiles-secondary-container);
+  color: var(--omafiles-on-secondary-container);
+}
+
+button.pill-token:hover {
+  background: var(--omafiles-selection-strong);
+}

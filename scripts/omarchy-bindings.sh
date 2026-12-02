@@ -1,19 +1,19 @@
 # Shared by the installer and uninstaller.
 
-nocto_owns_filemanager_service() {
+omafiles_owns_filemanager_service() {
     local escaped=${LAUNCHER//\\/\\\\}
     escaped=${escaped//\"/\\\"}
     grep -Fqx -e "Exec=$LAUNCHER --gapplication-service" \
         -e "Exec=\"$escaped\" --gapplication-service" "$FM_SERVICE" 2>/dev/null
 }
 
-nocto_reload_dbus() {
+omafiles_reload_dbus() {
     gdbus call --session --dest org.freedesktop.DBus --object-path /org/freedesktop/DBus \
         --method org.freedesktop.DBus.ReloadConfig >/dev/null 2>&1 || true
 }
 
-nocto_omarchy_bindings() {
-    local action=$1 start='-- BEGIN Nocto file-manager shortcuts' end='-- END Nocto file-manager shortcuts'
+omafiles_omarchy_bindings() {
+    local action=$1 start='-- BEGIN Omafiles file-manager shortcuts' end='-- END Omafiles file-manager shortcuts'
     local backup before after
     [ -f "$HYPR_BINDINGS" ] || return 0
     if [ "$action" = install ]; then
@@ -24,7 +24,7 @@ nocto_omarchy_bindings() {
         return 0
     fi
 
-    backup=$(mktemp "${HYPR_BINDINGS}.bak-nocto.XXXXXX")
+    backup=$(mktemp "${HYPR_BINDINGS}.bak-omafiles.XXXXXX")
     cp -p -- "$HYPR_BINDINGS" "$backup"
     before=$(hyprctl configerrors 2>/dev/null) || before=
     if [ "$action" = install ]; then
@@ -32,16 +32,16 @@ nocto_omarchy_bindings() {
             printf '\n' >> "$HYPR_BINDINGS"
         fi
         cat >> "$HYPR_BINDINGS" <<'EOF'
--- BEGIN Nocto file-manager shortcuts
-o.rebind("SUPER + SHIFT + F", "File manager", { launch = '"$HOME/.local/bin/nocto"' })
-o.rebind("SUPER + ALT + SHIFT + F", "File manager (cwd)", { launch = '"$HOME/.local/bin/nocto" --omarchy-cwd' })
--- END Nocto file-manager shortcuts
+-- BEGIN Omafiles file-manager shortcuts
+o.rebind("SUPER + SHIFT + F", "File manager", { launch = '"$HOME/.local/bin/omafiles"' })
+o.rebind("SUPER + ALT + SHIFT + F", "File manager (cwd)", { launch = '"$HOME/.local/bin/omafiles" --omarchy-cwd' })
+-- END Omafiles file-manager shortcuts
 EOF
     elif grep -Fqx -- "$end" "$HYPR_BINDINGS"; then
-        sed -n '/^-- BEGIN Nocto file-manager shortcuts$/,/^-- END Nocto file-manager shortcuts$/!p' \
+        sed -n '/^-- BEGIN Omafiles file-manager shortcuts$/,/^-- END Omafiles file-manager shortcuts$/!p' \
             "$backup" > "$HYPR_BINDINGS"
     else
-        echo "Nocto's shortcut block is missing its end marker in $HYPR_BINDINGS." >&2
+        echo "Omafiles's shortcut block is missing its end marker in $HYPR_BINDINGS." >&2
         return 1
     fi
 

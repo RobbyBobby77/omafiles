@@ -8,11 +8,11 @@ import weakref
 
 from gi.repository import Adw, Gdk, Gio, GLib, GObject, Gtk
 
-from nocto import dialogs
-from nocto.folder_icons import is_plain_dir
-from nocto.model import FileItem
-from nocto.preview import PreviewDialog
-from nocto.util import (ATTRS, HOME, display_name_for, format_mtime, is_archive,
+from omafiles import dialogs
+from omafiles.folder_icons import is_plain_dir
+from omafiles.model import FileItem
+from omafiles.preview import PreviewDialog
+from omafiles.util import (ATTRS, HOME, display_name_for, format_mtime, is_archive,
                         is_trash, location_icon_name, terminal_command, unique_child)
 
 BATCH = 300
@@ -126,7 +126,7 @@ class _CellMixin:
 
 
 class GridCell(Gtk.Box, _CellMixin):
-    __gtype_name__ = "NoctoGridCell"
+    __gtype_name__ = "OmafilesGridCell"
 
     def __init__(self, view):
         super().__init__(orientation=Gtk.Orientation.VERTICAL, spacing=6)
@@ -176,7 +176,7 @@ class GridCell(Gtk.Box, _CellMixin):
 
 
 class NameCell(Gtk.Box, _CellMixin):
-    __gtype_name__ = "NoctoNameCell"
+    __gtype_name__ = "OmafilesNameCell"
 
     def __init__(self, view):
         super().__init__(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
@@ -211,7 +211,7 @@ class NameCell(Gtk.Box, _CellMixin):
 
 
 class TextCell(Gtk.Label):
-    __gtype_name__ = "NoctoTextCell"
+    __gtype_name__ = "OmafilesTextCell"
 
     def __init__(self, view, getter, xalign=0.0):
         super().__init__(xalign=xalign)
@@ -252,7 +252,7 @@ def _toggle_class(widget, name, on):
 # ---------------------------------------------------------------- view
 
 class FolderView(Gtk.Box):
-    __gtype_name__ = "NoctoFolderView"
+    __gtype_name__ = "OmafilesFolderView"
 
     __gsignals__ = {
         "location-changed": (GObject.SignalFlags.RUN_FIRST, None, ()),
@@ -316,7 +316,7 @@ class FolderView(Gtk.Box):
         self.append(self.overlay)
         self.stack = Gtk.Stack(transition_type=Gtk.StackTransitionType.CROSSFADE,
                                transition_duration=120)
-        self.stack.add_css_class("nocto-view")
+        self.stack.add_css_class("omafiles-view")
         self.overlay.set_child(self.stack)
 
         # grid
@@ -326,7 +326,7 @@ class FolderView(Gtk.Box):
         gf.connect("unbind", lambda _f, li: li.get_child().unbind_item())
         self.grid = Gtk.GridView(model=self.selection, factory=gf, max_columns=64,
                                  enable_rubberband=True)
-        self.grid.add_css_class("nocto-grid")
+        self.grid.add_css_class("omafiles-grid")
         self.grid.connect("activate", self._on_activate)
         self.grid_scroll = Gtk.ScrolledWindow(child=self.grid)
         self.stack.add_named(self.grid_scroll, "grid")
@@ -334,7 +334,7 @@ class FolderView(Gtk.Box):
         # list
         self.columns = Gtk.ColumnView(model=self.selection, enable_rubberband=True,
                                       show_column_separators=False, show_row_separators=False)
-        self.columns.add_css_class("nocto-list")
+        self.columns.add_css_class("omafiles-list")
         self.columns.connect("activate", self._on_activate)
         self.col_name = self._add_column("Name", "name", None, expand=True)
         self.col_location = self._add_column("Location", None, lambda i: i.location_text,
@@ -359,14 +359,14 @@ class FolderView(Gtk.Box):
 
         # floating status pill + loading spinner
         self.status = Gtk.Label()
-        self.status.add_css_class("nocto-status")
+        self.status.add_css_class("omafiles-status")
         self.status.set_halign(Gtk.Align.END)
         self.status.set_valign(Gtk.Align.END)
         self.status.set_can_target(False)
         self.overlay.add_overlay(self.status)
         self.spinner = Adw.Spinner()
         self.spinner.set_size_request(28, 28)
-        self.spinner.add_css_class("nocto-loading")
+        self.spinner.add_css_class("omafiles-loading")
         self.spinner.set_halign(Gtk.Align.CENTER)
         self.spinner.set_valign(Gtk.Align.START)
         self.spinner.set_visible(False)
@@ -413,7 +413,7 @@ class FolderView(Gtk.Box):
         if sort_key:
             sorter = Gtk.CustomSorter.new(lambda *_: 0, None)
             col.set_sorter(sorter)
-            col.nocto_key = sort_key
+            col.omafiles_key = sort_key
         self.columns.append_column(col)
         return col
 
@@ -776,7 +776,7 @@ class FolderView(Gtk.Box):
         col = sorter.get_primary_sort_column()
         if col is None:
             return
-        key = getattr(col, "nocto_key", None)
+        key = getattr(col, "omafiles_key", None)
         if key is None:
             return
         reverse = sorter.get_primary_sort_order() == Gtk.SortType.DESCENDING
@@ -1527,7 +1527,7 @@ class FolderView(Gtk.Box):
             return actions
         # Default: move within the same filesystem, copy across filesystems.
         drag = drop.get_drag()
-        if drag is not None:  # drag from inside Nocto: compare filesystems
+        if drag is not None:  # drag from inside Omafiles: compare filesystems
             content = drag.get_content()
             try:
                 value = content.get_value(Gdk.FileList)

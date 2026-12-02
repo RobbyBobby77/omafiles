@@ -5,11 +5,11 @@ from urllib.parse import unquote
 
 from gi.repository import Gdk, Gio, GLib, GObject, Gtk
 
-from nocto.util import HOME, display_name_for, is_trash
+from omafiles.util import HOME, display_name_for, is_trash
 
 
 class Bookmarks(GObject.Object):
-    __gtype_name__ = "NoctoBookmarks"
+    __gtype_name__ = "OmafilesBookmarks"
     __gsignals__ = {"changed": (GObject.SignalFlags.RUN_FIRST, None, ())}
 
     def __init__(self):
@@ -42,7 +42,7 @@ class Bookmarks(GObject.Object):
 
     def _save(self):
         os.makedirs(os.path.dirname(self.path), exist_ok=True)
-        tmp = self.path + ".nocto-tmp"
+        tmp = self.path + ".omafiles-tmp"
         with open(tmp, "w", encoding="utf-8") as fh:
             for uri, label in self.items:
                 fh.write(f"{uri} {label}\n" if label else f"{uri}\n")
@@ -66,7 +66,7 @@ class Bookmarks(GObject.Object):
 
 
 class SidebarRow(Gtk.ListBoxRow):
-    __gtype_name__ = "NoctoSidebarRow"
+    __gtype_name__ = "OmafilesSidebarRow"
 
     def __init__(self, section, label, icon, target=None, kind="place", mount=None,
                  volume=None, tooltip=None):
@@ -123,7 +123,7 @@ SECTION_TITLES = {"places": None, "bookmarks": "Bookmarks", "devices": "Devices"
 
 
 class Sidebar(Gtk.Box):
-    __gtype_name__ = "NoctoSidebar"
+    __gtype_name__ = "OmafilesSidebar"
     __gsignals__ = {
         "open-location": (GObject.SignalFlags.RUN_FIRST, None, (object, str)),
     }
@@ -136,7 +136,7 @@ class Sidebar(Gtk.Box):
         # so focus moving through the list never fakes a "current" place.
         self.listbox = Gtk.ListBox(selection_mode=Gtk.SelectionMode.NONE)
         self.listbox.add_css_class("navigation-sidebar")
-        self.listbox.add_css_class("nocto-sidebar")
+        self.listbox.add_css_class("omafiles-sidebar")
         self.listbox.set_header_func(self._header_func)
         self.listbox.connect("row-activated", self._on_row_activated)
         scroll = Gtk.ScrolledWindow(child=self.listbox, vexpand=True,
@@ -408,7 +408,7 @@ class Sidebar(Gtk.Box):
             self.app.bookmarks.remove(self._menu_row.target.get_uri())
 
     def _properties(self):
-        from nocto.dialogs import PropertiesDialog
+        from omafiles.dialogs import PropertiesDialog
         if self._menu_row is not None and self._menu_row.target is not None:
             PropertiesDialog(self.app, [self._menu_row.target]).present(self.get_root())
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Install Nocto for the current user and make it the default file manager.
+# Install Omafiles for the current user and make it the default file manager.
 #
 #   ./install.sh            install (copy) and detect the desktop integration
 #   ./install.sh --dev      symlink the source tree instead of copying (live edits)
@@ -10,12 +10,12 @@
 set -euo pipefail
 
 SRC="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-APP_ID="io.github.nocto.Files"
+APP_ID="io.github.robbybobby77.omafiles"
 BIN_DIR="${HOME}/.local/bin"
 DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"
 CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
-LIB_DIR="${DATA_HOME}/nocto"
-LAUNCHER="${BIN_DIR}/nocto"
+LIB_DIR="${DATA_HOME}/omafiles"
+LAUNCHER="${BIN_DIR}/omafiles"
 FM_SERVICE="${DATA_HOME}/dbus-1/services/org.freedesktop.FileManager1.service"
 HYPR_BINDINGS="${CONFIG_HOME}/hypr/bindings.lua"
 source "${SRC}/scripts/omarchy-bindings.sh"
@@ -40,11 +40,11 @@ python3 - <<'EOF'
 import sys
 
 if sys.version_info < (3, 11):
-    sys.exit("Nocto requires Python 3.11 or newer.")
+    sys.exit("Omafiles requires Python 3.11 or newer.")
 try:
     import gi
 except ImportError:
-    sys.exit("Nocto requires PyGObject. On Arch, install python-gobject.")
+    sys.exit("Omafiles requires PyGObject. On Arch, install python-gobject.")
 
 missing = []
 for ns, ver in (("Gtk", "4.0"), ("Adw", "1"), ("GnomeDesktop", "4.0")):
@@ -67,30 +67,30 @@ case ":${desktop,,}:" in
             OMARCHY=1
         fi ;;
 esac
-if [ "$DEFAULT" = 1 ] && [ -e "$FM_SERVICE" ] && ! nocto_owns_filemanager_service; then
+if [ "$DEFAULT" = 1 ] && [ -e "$FM_SERVICE" ] && ! omafiles_owns_filemanager_service; then
     echo "An existing FileManager1 service is registered at $FM_SERVICE. Use --no-default to keep it." >&2
     exit 1
 fi
 
 # --- application files --------------------------------------------------------
-say "Installing Nocto into ${LIB_DIR}"
+say "Installing Omafiles into ${LIB_DIR}"
 mkdir -p "${LIB_DIR}" "${BIN_DIR}"
-if [ -L "${LIB_DIR}/nocto" ] || [ -d "${LIB_DIR}/nocto" ]; then
-    rm -rf -- "${LIB_DIR:?}/nocto"
+if [ -L "${LIB_DIR}/omafiles" ] || [ -d "${LIB_DIR}/omafiles" ]; then
+    rm -rf -- "${LIB_DIR:?}/omafiles"
 fi
 if [ "$DEV" = 1 ]; then
-    ln -s "${SRC}/nocto" "${LIB_DIR}/nocto"
+    ln -s "${SRC}/omafiles" "${LIB_DIR}/omafiles"
 else
-    cp -r "${SRC}/nocto" "${LIB_DIR}/nocto"
-    find "${LIB_DIR}/nocto" -name '__pycache__' -type d -prune -exec rm -rf {} +
+    cp -r "${SRC}/omafiles" "${LIB_DIR}/omafiles"
+    find "${LIB_DIR}/omafiles" -name '__pycache__' -type d -prune -exec rm -rf {} +
 fi
 cp "${SRC}/data/noctalia-palette.json" "${LIB_DIR}/noctalia-palette.json"
 
 {
     printf '#!/usr/bin/env bash\n'
     printf 'export PYTHONPATH=%q${PYTHONPATH:+:$PYTHONPATH}\n' "$LIB_DIR"
-    if [ "$DEFAULT" = 0 ] && ! nocto_owns_filemanager_service; then
-        printf 'export NOCTO_NO_FM1=1\n'
+    if [ "$DEFAULT" = 0 ] && ! omafiles_owns_filemanager_service; then
+        printf 'export OMAFILES_NO_FM1=1\n'
     fi
     cat <<'EOF'
 if [[ ${1:-} == --omarchy-cwd ]]; then
@@ -99,7 +99,7 @@ if [[ ${1:-} == --omarchy-cwd ]]; then
     [[ -d $directory ]] || directory=$HOME
     set -- "$directory" "$@"
 fi
-exec python3 -P -m nocto "$@"
+exec python3 -P -m omafiles "$@"
 EOF
 } > "${LAUNCHER}"
 chmod +x "${LAUNCHER}"
@@ -129,19 +129,19 @@ names = [app_id, "org.freedesktop.FileManager1"] if make_default == "1" else [ap
 for name in names:
     (data_home / "dbus-1/services" / f"{name}.service").write_text(template.replace("@NAME@", name))
 EOF
-nocto_reload_dbus
+omafiles_reload_dbus
 command -v update-desktop-database >/dev/null && \
     update-desktop-database -q "${DATA_HOME}/applications" || true
 command -v gtk-update-icon-cache >/dev/null && \
     gtk-update-icon-cache -q -t -f "${DATA_HOME}/icons/hicolor" 2>/dev/null || true
 
 if [ "$DEFAULT" = 1 ]; then
-    say "Making Nocto the default handler for folders"
+    say "Making Omafiles the default handler for folders"
     mkdir -p "$CONFIG_HOME"
     python3 "${SRC}/scripts/desktop-default.py" install "$CONFIG_HOME" "${LIB_DIR}/mime-defaults.json" "$OMARCHY"
     if [ "$OMARCHY" = 1 ] && [ "$OMARCHY_BINDINGS" = 1 ]; then
-        say "Setting the Omarchy file-manager shortcuts to Nocto"
-        nocto_omarchy_bindings install
+        say "Setting the Omarchy file-manager shortcuts to Omafiles"
+        omafiles_omarchy_bindings install
     fi
 fi
 
@@ -149,28 +149,28 @@ fi
 NOCTALIA_CONF="${CONFIG_HOME}/noctalia/config.toml"
 if [ "$NOCTALIA" = 1 ] && command -v noctalia >/dev/null; then
     say "Registering Noctalia theme template"
-    mkdir -p "$(dirname "${NOCTALIA_CONF}")" "${CONFIG_HOME}/nocto"
+    mkdir -p "$(dirname "${NOCTALIA_CONF}")" "${CONFIG_HOME}/omafiles"
     touch "${NOCTALIA_CONF}"
-    if ! grep -q '^\[theme\.templates\.user\.nocto\]' "${NOCTALIA_CONF}"; then
-        cp "${NOCTALIA_CONF}" "${NOCTALIA_CONF}.bak-nocto"
+    if ! grep -q '^\[theme\.templates\.user\.omafiles\]' "${NOCTALIA_CONF}"; then
+        cp "${NOCTALIA_CONF}" "${NOCTALIA_CONF}.bak-omafiles"
         cat >> "${NOCTALIA_CONF}" <<EOF
 
-# Nocto file manager: re-rendered by Noctalia on every palette / mode change.
-[theme.templates.user.nocto]
+# Omafiles file manager: re-rendered by Noctalia on every palette / mode change.
+[theme.templates.user.omafiles]
 input_path = "${LIB_DIR}/noctalia-palette.json"
-output_path = "${CONFIG_HOME}/nocto/palette.json"
+output_path = "${CONFIG_HOME}/omafiles/palette.json"
 EOF
     fi
-    # Render once now so Nocto is themed on first launch.
+    # Render once now so Omafiles is themed on first launch.
     noctalia msg config-reload >/dev/null 2>&1 || true
     noctalia msg templates-apply >/dev/null 2>&1 || true
-    if [ ! -s "${CONFIG_HOME}/nocto/palette.json" ]; then
+    if [ ! -s "${CONFIG_HOME}/omafiles/palette.json" ]; then
         wallpaper="$(noctalia msg wallpaper-get 2>/dev/null || true)"
         mode="$(noctalia msg theme-mode-get 2>/dev/null || echo dark)"
         scheme="$(noctalia msg config-get theme.wallpaper_scheme 2>/dev/null | tr -d "'\" " || true)"
         if [ -n "$wallpaper" ] && [ -f "$wallpaper" ]; then
             noctalia theme "$wallpaper" ${scheme:+--scheme "$scheme"} --default-mode "${mode:-dark}" \
-                -r "${LIB_DIR}/noctalia-palette.json:${CONFIG_HOME}/nocto/palette.json" \
+                -r "${LIB_DIR}/noctalia-palette.json:${CONFIG_HOME}/omafiles/palette.json" \
                 >/dev/null 2>&1 || true
         fi
     fi
@@ -180,15 +180,15 @@ fi
 if [ "$DEFAULT" = 1 ] && [ "$OMARCHY" = 0 ] && [ "$NIRI" = 1 ] && [ -d "${CONFIG_HOME}/niri" ]; then
     file="$(grep -rlE 'spawn[^;]*"nautilus"' "${CONFIG_HOME}/niri" --include='*.kdl' 2>/dev/null | head -1 || true)"
     if [ -n "$file" ]; then
-        say "Pointing the niri file-manager keybind at Nocto (${file})"
-        cp "$file" "${file}.bak-nocto"
+        say "Pointing the niri file-manager keybind at Omafiles (${file})"
+        cp "$file" "${file}.bak-omafiles"
         sed -i -e "s|spawn \"nautilus\"|spawn \"${LAUNCHER}\"|" \
-               -e 's|File Manager: Nautilus|File Manager: Nocto|' "$file"
+               -e 's|File Manager: Nautilus|File Manager: Omafiles|' "$file"
         if command -v niri >/dev/null && ! niri validate >/dev/null 2>&1; then
             echo "niri config failed to validate; restoring ${file}" >&2
-            cp "${file}.bak-nocto" "$file"
+            cp "${file}.bak-omafiles" "$file"
         fi
     fi
 fi
 
-say "Done. Launch Nocto from your app launcher or run: ${LAUNCHER}"
+say "Done. Launch Omafiles from your app launcher or run: ${LAUNCHER}"

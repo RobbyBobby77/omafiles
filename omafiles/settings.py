@@ -1,4 +1,4 @@
-"""Persistent user settings stored as JSON in $XDG_CONFIG_HOME/nocto/settings.json."""
+"""Persistent user settings stored as JSON in $XDG_CONFIG_HOME/omafiles/settings.json."""
 
 import json
 import os
@@ -7,7 +7,7 @@ from gi.repository import GLib, GObject
 
 
 def config_dir():
-    return os.path.join(GLib.get_user_config_dir(), "nocto")
+    return os.path.join(GLib.get_user_config_dir(), "omafiles")
 
 
 GRID_ZOOM = [48, 64, 96, 128, 192]
@@ -15,7 +15,7 @@ LIST_ZOOM = [16, 24, 32, 48]
 
 
 class Settings(GObject.Object):
-    __gtype_name__ = "NoctoSettings"
+    __gtype_name__ = "OmafilesSettings"
 
     show_hidden = GObject.Property(type=bool, default=False)
     folders_first = GObject.Property(type=bool, default=True)

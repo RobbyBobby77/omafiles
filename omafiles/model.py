@@ -2,11 +2,11 @@
 
 from gi.repository import Gdk, Gio, GLib, GObject
 
-from nocto.util import pretty_path
+from omafiles.util import pretty_path
 
 
 class FileItem(GObject.Object):
-    __gtype_name__ = "NoctoFileItem"
+    __gtype_name__ = "OmafilesFileItem"
 
     thumbnail = GObject.Property(type=Gdk.Paintable)
     cut = GObject.Property(type=bool, default=False)

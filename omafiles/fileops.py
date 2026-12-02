@@ -8,7 +8,7 @@ import time
 
 from gi.repository import Adw, Gio, GLib, GObject, Gtk
 
-from nocto.util import is_ancestor_or_same, split_ext, unique_child
+from omafiles.util import is_ancestor_or_same, split_ext, unique_child
 
 COPY_FLAGS = Gio.FileCopyFlags.NOFOLLOW_SYMLINKS | Gio.FileCopyFlags.ALL_METADATA
 INFO_FLAGS = Gio.FileQueryInfoFlags.NOFOLLOW_SYMLINKS
@@ -28,7 +28,7 @@ class Cancelled(Exception):
 
 
 class Operation(GObject.Object):
-    __gtype_name__ = "NoctoOperation"
+    __gtype_name__ = "OmafilesOperation"
 
     title = GObject.Property(type=str, default="")
     detail = GObject.Property(type=str, default="")
@@ -128,7 +128,7 @@ def _fmt_eta(seconds):
 
 
 class OperationManager(GObject.Object):
-    __gtype_name__ = "NoctoOperationManager"
+    __gtype_name__ = "OmafilesOperationManager"
 
     __gsignals__ = {
         "operation-finished": (GObject.SignalFlags.RUN_FIRST, None, (object,)),
@@ -719,7 +719,7 @@ class OperationManager(GObject.Object):
                 for i, (f, name) in enumerate(pairs):
                     op.check()
                     original = f.get_basename()
-                    tmp = f.set_display_name(f".nocto-rename-{os.getpid()}-{i}", None)
+                    tmp = f.set_display_name(f".omafiles-rename-{os.getpid()}-{i}", None)
                     staged.append((tmp, original, name))
             except (Cancelled, GLib.Error) as exc:
                 for tmp, original, _name in staged:  # put everything back
@@ -829,7 +829,7 @@ class OperationManager(GObject.Object):
                     except OSError:
                         pass
                 else:
-                    tmp = unique_child(parent, f".nocto-extract-{os.getpid()}")
+                    tmp = unique_child(parent, f".omafiles-extract-{os.getpid()}")
                     try:
                         os.rename(inner.get_path(), tmp.get_path())
                         os.rmdir(target.get_path())

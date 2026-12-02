@@ -2,18 +2,18 @@
 
 from gi.repository import Adw, Gdk, Gio, GLib, GObject, Gtk
 
-from nocto import APP_ID
-from nocto.folder_view import FolderView
-from nocto.pathbar import PathBar
-from nocto.sidebar import Sidebar
-from nocto.settings import GRID_ZOOM, LIST_ZOOM
-from nocto.util import HOME, is_ancestor_or_same
+from omafiles import APP_ID
+from omafiles.folder_view import FolderView
+from omafiles.pathbar import PathBar
+from omafiles.sidebar import Sidebar
+from omafiles.settings import GRID_ZOOM, LIST_ZOOM
+from omafiles.util import HOME, is_ancestor_or_same
 
 
 class OperationRow(Gtk.Box):
     def __init__(self, op):
         super().__init__(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
-        self.add_css_class("nocto-op-row")
+        self.add_css_class("omafiles-op-row")
         self.op = op
         texts = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4, hexpand=True)
         self.title = Gtk.Label(xalign=0, ellipsize=3, max_width_chars=36)
@@ -48,14 +48,14 @@ class OperationRow(Gtk.Box):
 
 
 class Window(Adw.ApplicationWindow):
-    __gtype_name__ = "NoctoWindow"
+    __gtype_name__ = "OmafilesWindow"
 
     def __init__(self, app, locations=None, select=None, empty=False):
-        super().__init__(application=app, title="Nocto")
+        super().__init__(application=app, title="Omafiles")
         self.app = app
         self.settings = app.settings
         self.set_icon_name(APP_ID)
-        self.add_css_class("nocto-window")
+        self.add_css_class("omafiles-window")
         self.set_default_size(self.settings.window_width, self.settings.window_height)
         self.set_size_request(360, 300)
         self._search_guard = False
@@ -73,10 +73,10 @@ class Window(Adw.ApplicationWindow):
         side_header = Adw.HeaderBar(show_end_title_buttons=False)
         brand = Gtk.Box(spacing=8)
         icon = Gtk.Image(icon_name="folder-symbolic")
-        icon.add_css_class("nocto-brand-icon")
+        icon.add_css_class("omafiles-brand-icon")
         brand.append(icon)
-        title = Gtk.Label(label="Nocto")
-        title.add_css_class("nocto-brand")
+        title = Gtk.Label(label="Omafiles")
+        title.add_css_class("omafiles-brand")
         brand.append(title)
         side_header.set_title_widget(brand)
         side.add_top_bar(side_header)
@@ -132,10 +132,10 @@ class Window(Adw.ApplicationWindow):
         self.ops_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
         self.ops_box.set_size_request(320, -1)
         ops_popover = Gtk.Popover(child=self.ops_box)
-        ops_popover.add_css_class("nocto-ops-popover")
+        ops_popover.add_css_class("omafiles-ops-popover")
         self.ops_button = Gtk.MenuButton(popover=ops_popover, tooltip_text="File Operations",
                                          focus_on_click=False, visible=False)
-        self.ops_button.add_css_class("nocto-ops-button")
+        self.ops_button.add_css_class("omafiles-ops-button")
         self.ops_spinner = Adw.Spinner()
         self.ops_button.set_child(self.ops_spinner)
         header.pack_end(self.ops_button)
@@ -229,7 +229,7 @@ class Window(Adw.ApplicationWindow):
         menu.append_section(None, sec)
         sec = Gio.Menu()
         sec.append("Keyboard Shortcuts", "win.shortcuts")
-        sec.append("About Nocto", "app.about")
+        sec.append("About Omafiles", "app.about")
         menu.append_section(None, sec)
         return menu
 
@@ -462,7 +462,7 @@ class Window(Adw.ApplicationWindow):
         self._actions["back"].set_enabled(bool(view.back_stack))
         self._actions["forward"].set_enabled(bool(view.forward_stack))
         self._actions["up"].set_enabled(view.location.get_parent() is not None)
-        self.set_title(f"{view.title} — Nocto")
+        self.set_title(f"{view.title} — Omafiles")
         if self.pathbar.searching and not view.search_query:
             self._search_guard = True
             self.pathbar.stop_search()
@@ -501,7 +501,7 @@ class Window(Adw.ApplicationWindow):
         view = self.current_view()
         if view is not None:
             view.set_search(text)
-            self.set_title(f"{view.title} — Nocto")
+            self.set_title(f"{view.title} — Omafiles")
 
     def _on_key(self, _ctrl, keyval, _code, state):
         if state & (Gdk.ModifierType.CONTROL_MASK | Gdk.ModifierType.ALT_MASK |

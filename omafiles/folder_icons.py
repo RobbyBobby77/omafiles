@@ -13,7 +13,7 @@ import gi
 gi.require_version("GdkPixbuf", "2.0")
 from gi.repository import Adw, Gdk, Gio, GdkPixbuf, GLib  # noqa: E402
 
-from nocto.util import HOME  # noqa: E402
+from omafiles.util import HOME  # noqa: E402
 
 # Glyphs live in a 16x16 box; stroked with the "ink" color unless marked fill.
 _S = 'fill="none" stroke="{ink}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"'

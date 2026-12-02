@@ -1,5 +1,5 @@
 import sys
 
-from nocto.application import main
+from omafiles.application import main
 
 sys.exit(main(sys.argv))

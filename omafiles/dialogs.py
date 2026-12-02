@@ -9,7 +9,7 @@ import threading
 
 from gi.repository import Adw, Gio, GLib, Gtk
 
-from nocto.util import (COMPRESS_FORMATS, format_full_date, pretty_path, split_ext)
+from omafiles.util import (COMPRESS_FORMATS, format_full_date, pretty_path, split_ext)
 
 
 def _invalid_name(name, directory, initial):
@@ -485,7 +485,7 @@ class BatchRenameDialog(Adw.Dialog):
         self.on_apply = on_apply
         self._names = [i.name for i in items]
         self._check_id = 0
-        self.add_css_class("nocto-batch-rename")
+        self.add_css_class("omafiles-batch-rename")
 
         toolbar = Adw.ToolbarView()
         header = Adw.HeaderBar(show_start_title_buttons=False, show_end_title_buttons=False)

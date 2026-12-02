@@ -1,33 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#2d2342"/>
-      <stop offset="1" stop-color="#151219"/>
-    </linearGradient>
-    <linearGradient id="back" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#8f6bd8"/>
-      <stop offset="1" stop-color="#6b45b4"/>
-    </linearGradient>
-    <linearGradient id="front" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#e6d9ff"/>
-      <stop offset="1" stop-color="#b897f5"/>
-    </linearGradient>
-    <radialGradient id="glow" cx="0.5" cy="0.35" r="0.6">
-      <stop offset="0" stop-color="#d3bbff" stop-opacity="0.35"/>
-      <stop offset="1" stop-color="#d3bbff" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#bg)"/>
-  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#glow)"/>
-  <!-- folder back with tab -->
-  <path d="M24 40c0-4.4 3.6-8 8-8h20.7c2.1 0 4.2.8 5.7 2.3l5.3 5.3c1.5 1.5 3.5 2.4 5.7 2.4H96c4.4 0 8 3.6 8 8v40c0 4.4-3.6 8-8 8H32c-4.4 0-8-3.6-8-8z" fill="url(#back)"/>
-  <!-- folder front -->
-  <path d="M22 56c0-4.4 3.6-8 8-8h68c4.4 0 8 3.6 8 8v36c0 4.4-3.6 8-8 8H30c-4.4 0-8-3.6-8-8z" fill="url(#front)"/>
-  <!-- crescent moon -->
-  <path d="M69.5 60.5a15 15 0 1 0 13 23.5a12 12 0 1 1-13-23.5z" fill="#3e0c86"/>
-  <!-- stars -->
-  <path d="M48 66l1.6 3.6 3.6 1.6-3.6 1.6L48 76.4l-1.6-3.6-3.6-1.6 3.6-1.6z" fill="#6b45b4"/>
-  <circle cx="56" cy="84" r="2" fill="#6b45b4"/>
-  <circle cx="92" cy="22" r="2.4" fill="#ffaedc"/>
-  <circle cx="104" cy="32" r="1.5" fill="#d3bbff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title">
+  <title id="title">Omafiles</title>
+  <rect x="4" y="4" width="120" height="120" rx="25" fill="#181a1b"/>
+  <rect x="5" y="5" width="118" height="118" rx="24" fill="none" stroke="#3b3b35" stroke-width="2"/>
+  <path d="M51 28h34l15 15v41" fill="none" stroke="#c28248" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path fill="#f3d393" fill-rule="evenodd" d="M32 39h34l19 19v36a10 10 0 0 1-10 10H32a10 10 0 0 1-10-10V49a10 10 0 0 1 10-10Zm6 15v35h31V65L58 54Z"/>
 </svg>

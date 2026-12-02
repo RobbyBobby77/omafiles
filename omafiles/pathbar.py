@@ -39,8 +39,8 @@ def _crumb_label(gfile, is_root):
 
 
 class CrumbBox(Gtk.Widget):
-    """Lays crumbs out left-to-right, but anchors the current folder to the right
-    edge: leading ancestors that don't fit are hidden instead of squashed."""
+    """Lays crumbs out left-to-right, and keeps the current folder visible.
+    Leading ancestors that don't fit are hidden instead of squashed."""
 
     __gtype_name__ = "OmafilesCrumbBox"
 
@@ -122,7 +122,6 @@ class PathBar(Gtk.Stack):
         edit = Gtk.Button(icon_name="document-edit-symbolic", tooltip_text="Edit Location (Ctrl+L)",
                           valign=Gtk.Align.CENTER, focus_on_click=False)
         edit.add_css_class("flat")
-        edit.add_css_class("circular")
         edit.connect("clicked", lambda *_: self.start_editing())
         crumbs.append(edit)
         click = Gtk.GestureClick()
@@ -147,7 +146,7 @@ class PathBar(Gtk.Stack):
         self.add_named(entry_box, "entry")
 
         # search
-        self.search = Gtk.SearchEntry(hexpand=True, placeholder_text="Search files in this folder")
+        self.search = Gtk.SearchEntry(hexpand=True, placeholder_text="Search this folder")
         self.search.add_css_class("omafiles-search")
         self.search.set_search_delay(220)
         self.search.connect("search-changed", lambda e: self.emit("search-changed", e.get_text()))

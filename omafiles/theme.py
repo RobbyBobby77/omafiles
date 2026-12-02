@@ -55,6 +55,7 @@ def _omarchy_palette(theme_dir):
         "mode": mode,
         "primary": accent, "on_primary": _ink(accent),
         "primary_container": selection, "on_primary_container": foreground,
+        "selection": selection,
         "secondary": colors.get("cyan", accent),
         "secondary_container": raised, "on_secondary_container": foreground,
         "tertiary": colors.get("magenta", accent),
@@ -63,7 +64,7 @@ def _omarchy_palette(theme_dir):
         "surface_container_lowest": colors.get("darker_background", inset),
         "surface_container_low": inset, "surface_container": raised,
         "surface_container_high": raised, "surface_container_highest": raised,
-        "outline": colors.get("muted", foreground), "outline_variant": raised,
+        "outline": colors.get("muted", foreground), "outline_variant": colors.get("muted", raised),
         "error": red, "on_error": _ink(red),
     }
 
@@ -177,6 +178,7 @@ class ThemeManager(GObject.Object):
             value = p.get(name)
             return value if isinstance(value, str) and HEX_COLOR.fullmatch(value) else fallback
 
+        selection = c("selection", _rgba(c("primary"), 0.22))
         shade = "rgba(0, 0, 0, 0.36)" if dark else "rgba(0, 0, 0, 0.07)"
         lines = [
             ":root {",
@@ -240,9 +242,9 @@ class ThemeManager(GObject.Object):
             f"  --omafiles-surface-container-high: {c('surface_container_high')};",
             f"  --omafiles-surface-container-highest: {c('surface_container_highest')};",
             f"  --omafiles-outline: {c('outline')};",
-            f"  --omafiles-outline-variant: {c('outline_variant')};",
+            f"  --omafiles-outline-variant: {_rgba(c('outline_variant'), 0.35)};",
             f"  --omafiles-hover: {_rgba(c('on_surface'), 0.08)};",
-            f"  --omafiles-selection: {_rgba(c('primary'), 0.22)};",
+            f"  --omafiles-selection: {selection};",
             f"  --omafiles-selection-strong: {_rgba(c('primary'), 0.34)};",
             "}",
         ]

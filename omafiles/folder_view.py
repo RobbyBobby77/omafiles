@@ -357,13 +357,10 @@ class FolderView(Gtk.Box):
                                          title="Unable to Open Folder")
         self.stack.add_named(self.error_page, "error")
 
-        # floating status pill + loading spinner
-        self.status = Gtk.Label()
+        # Keep status text outside the scrollable files.
+        self.status = Gtk.Label(xalign=0, ellipsize=3)
         self.status.add_css_class("omafiles-status")
-        self.status.set_halign(Gtk.Align.END)
-        self.status.set_valign(Gtk.Align.END)
-        self.status.set_can_target(False)
-        self.overlay.add_overlay(self.status)
+        self.append(self.status)
         self.spinner = Adw.Spinner()
         self.spinner.set_size_request(28, 28)
         self.spinner.add_css_class("omafiles-loading")
@@ -882,7 +879,7 @@ class FolderView(Gtk.Box):
         else:
             n = self.sort_model.get_n_items()
             if self.loading:
-                text = f"Loading… {n} items" if n else ""
+                text = "Loading…"
             elif self.search_query:
                 text = f"{n} result{'s' if n != 1 else ''}"
             else:
@@ -890,7 +887,7 @@ class FolderView(Gtk.Box):
                 if self._free_space is not None and not is_trash(self.location):
                     text += f" · {GLib.format_size(self._free_space)} free"
         self.status.set_text(text)
-        self.status.set_visible(bool(text) and self.stack.get_visible_child_name() in ("grid", "list"))
+        self.status.set_visible(self.stack.get_visible_child_name() != "error")
 
     def _on_selection_changed(self):
         self._update_status()

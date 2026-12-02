@@ -27,42 +27,71 @@
 
 /* ---------- Window chrome ---------- */
 
-.omafiles-window headerbar {
-  box-shadow: none;
+.omafiles-window,
+.omafiles-window .content-pane {
   background: var(--omafiles-surface);
 }
 
-.omafiles-window .content-pane headerbar {
-  padding-top: 4px;
-  padding-bottom: 4px;
-}
-
-.omafiles-window .sidebar-pane,
-.omafiles-window .sidebar-pane headerbar {
+.omafiles-window .omafiles-toolbar,
+.omafiles-window .omafiles-places-title {
+  min-height: 42px;
   background: var(--omafiles-surface-container-low);
+  box-shadow: none;
+  border-bottom: 1px solid var(--omafiles-outline-variant);
 }
 
-.omafiles-brand {
-  font-weight: 800;
-  letter-spacing: 0.5px;
+.omafiles-window .omafiles-toolbar {
+  padding: 0 8px;
 }
 
-.omafiles-brand-icon {
-  color: var(--omafiles-primary);
+.omafiles-toolbar button {
+  min-height: 28px;
+  min-width: 28px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  box-shadow: none;
+}
+
+.omafiles-toolbar button:hover {
+  background: var(--omafiles-hover);
+  border-color: var(--omafiles-outline-variant);
+}
+
+.omafiles-toolbar button:checked {
+  background: var(--omafiles-selection);
+  color: var(--omafiles-on-surface);
+}
+
+.omafiles-window .sidebar-pane {
+  background: var(--omafiles-surface-container-low);
+  border-right: 1px solid var(--omafiles-outline-variant);
+}
+
+.omafiles-places-title {
+  padding: 0 16px;
+  font-size: 0.85em;
+  font-weight: 600;
+  color: var(--omafiles-on-surface-variant);
+}
+
+.omafiles-window-title {
+  font-weight: 600;
 }
 
 /* ---------- Sidebar ---------- */
 
 .omafiles-sidebar {
   background: transparent;
-  padding: 4px 8px 12px 8px;
+  padding: 6px 7px 12px;
 }
 
 .omafiles-sidebar row {
-  border-radius: 12px;
+  border-radius: 4px;
   padding: 0;
   margin: 1px 0;
-  min-height: 38px;
+  min-height: 32px;
 }
 
 .omafiles-sidebar row:hover {
@@ -70,9 +99,9 @@
 }
 
 .omafiles-sidebar row.current {
-  background: var(--omafiles-secondary-container);
-  color: var(--omafiles-on-secondary-container);
-  font-weight: 600;
+  background: var(--omafiles-selection);
+  color: var(--omafiles-on-surface);
+  box-shadow: inset 2px 0 var(--omafiles-primary);
 }
 
 .omafiles-sidebar row.current image.row-icon {
@@ -113,32 +142,43 @@
   background: var(--omafiles-outline-variant);
 }
 
-/* ---------- Path bar ---------- */
+/* ---------- Location and tabs ---------- */
 
-.omafiles-pathbar {
-  background: var(--omafiles-surface-container);
-  border-radius: 999px;
-  min-height: 36px;
-  padding: 0 4px;
+.omafiles-location-row {
+  background: var(--omafiles-surface);
+  border-bottom: 1px solid var(--omafiles-outline-variant);
+  padding: 7px 10px;
 }
 
-.omafiles-pathbar button.crumb {
-  border-radius: 999px;
-  min-height: 28px;
-  padding: 0 10px;
-  font-weight: 500;
+.omafiles-pathbar,
+.omafiles-search {
+  background: var(--omafiles-surface-container-low);
+  border: 1px solid var(--omafiles-outline-variant);
+  border-radius: 5px;
+  min-height: 30px;
+  padding: 0 3px;
+}
+
+.omafiles-pathbar:focus-within,
+.omafiles-search:focus-within {
+  border-color: var(--omafiles-primary);
+}
+
+.omafiles-pathbar button {
+  border-radius: 3px;
+  min-height: 24px;
+  padding: 0 7px;
   color: var(--omafiles-on-surface-variant);
 }
 
-.omafiles-pathbar button.crumb:hover {
+.omafiles-pathbar button:hover {
   background: var(--omafiles-hover);
   color: var(--omafiles-on-surface);
 }
 
 .omafiles-pathbar button.crumb.current {
-  background: var(--omafiles-secondary-container);
-  color: var(--omafiles-on-secondary-container);
-  font-weight: 700;
+  color: var(--omafiles-on-surface);
+  font-weight: 600;
 }
 
 .omafiles-pathbar button.crumb.drop-hover {
@@ -146,8 +186,7 @@
 }
 
 .omafiles-pathbar .crumb-sep {
-  color: var(--omafiles-outline);
-  margin: 0 1px;
+  color: var(--omafiles-on-surface-variant);
 }
 
 .omafiles-pathbar entry,
@@ -155,48 +194,43 @@
   background: transparent;
   box-shadow: none;
   outline: none;
-  min-height: 34px;
+  min-height: 28px;
 }
-
-entry.omafiles-search {
-  border-radius: 999px;
-  background: var(--omafiles-surface-container);
-  min-height: 36px;
-}
-
-/* ---------- Tabs ---------- */
 
 .omafiles-window tabbar .box {
-  background: var(--omafiles-surface);
+  background: var(--omafiles-surface-container-low);
   box-shadow: none;
-  border-bottom: none;
+  border-bottom: 1px solid var(--omafiles-outline-variant);
 }
 
 .omafiles-window tabbar tab {
-  border-radius: 12px;
+  border-radius: 4px 4px 0 0;
 }
 
 .omafiles-window tabbar tab:selected {
-  background: var(--omafiles-surface-container-high);
+  background: var(--omafiles-surface);
+  box-shadow: inset 0 -2px var(--omafiles-primary);
 }
 
 /* ---------- File views ---------- */
 
-.omafiles-view,
-.omafiles-view > columnview,
+.omafiles-view {
+  background: var(--omafiles-surface);
+}
+
 .omafiles-view gridview,
 .omafiles-view columnview {
   background: transparent;
 }
 
 gridview.omafiles-grid {
-  padding: 10px 14px 72px 14px;
+  padding: 10px;
 }
 
 gridview.omafiles-grid > child {
-  border-radius: 16px;
-  padding: 8px 6px 10px 6px;
-  margin: 3px;
+  border-radius: 5px;
+  padding: 8px 5px;
+  margin: 2px;
   background: transparent;
 }
 
@@ -207,12 +241,7 @@ gridview.omafiles-grid > child:hover {
 gridview.omafiles-grid > child:selected {
   background: var(--omafiles-selection);
   color: var(--omafiles-on-surface);
-}
-
-gridview.omafiles-grid > child:selected label.file-name {
-  background: var(--omafiles-primary);
-  color: var(--omafiles-on-primary);
-  border-radius: 8px;
+  box-shadow: inset 0 0 0 1px var(--omafiles-primary);
 }
 
 gridview.omafiles-grid > child:focus-visible {
@@ -225,17 +254,14 @@ label.file-name {
 }
 
 .cell-drop-hover {
-  border-radius: 14px;
+  border-radius: 5px;
   box-shadow: inset 0 0 0 2px var(--omafiles-primary);
   background: var(--omafiles-selection);
 }
 
-picture.thumbnail {
-  border-radius: 10px;
-}
-
+picture.thumbnail,
 .thumbnail-frame {
-  border-radius: 10px;
+  border-radius: 4px;
 }
 
 .is-cut {
@@ -259,11 +285,16 @@ columnview.omafiles-list {
   padding: 4px 10px 72px 10px;
 }
 
+columnview.omafiles-list > header {
+  background: var(--omafiles-surface-container-low);
+  border-bottom: 1px solid var(--omafiles-outline-variant);
+}
+
 columnview.omafiles-list > header > row > button {
   font-weight: 600;
   font-size: 0.9em;
   color: var(--omafiles-on-surface-variant);
-  border-radius: 10px;
+  border-radius: 3px;
   margin: 2px;
   background: transparent;
   box-shadow: none;
@@ -274,8 +305,7 @@ columnview.omafiles-list > header > row > button:hover {
 }
 
 columnview.omafiles-list > listview > row {
-  border-radius: 10px;
-  margin: 1px 0;
+  border-radius: 0;
 }
 
 columnview.omafiles-list > listview > row:hover {
@@ -283,8 +313,9 @@ columnview.omafiles-list > listview > row:hover {
 }
 
 columnview.omafiles-list > listview > row:selected {
-  background: var(--omafiles-selection-strong);
+  background: var(--omafiles-selection);
   color: var(--omafiles-on-surface);
+  box-shadow: inset 2px 0 var(--omafiles-primary);
 }
 
 columnview.omafiles-list > listview > row > cell {
@@ -296,16 +327,14 @@ columnview.omafiles-list > listview > row > cell {
   font-feature-settings: "tnum";
 }
 
-/* ---------- Floating status pill ---------- */
+/* ---------- Status bar ---------- */
 
 .omafiles-status {
-  background: var(--omafiles-surface-container-highest);
-  color: var(--omafiles-on-surface);
-  border-radius: 999px;
-  padding: 6px 16px;
-  margin: 12px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
-  font-weight: 500;
+  background: var(--omafiles-surface-container-low);
+  color: var(--omafiles-on-surface-variant);
+  border-top: 1px solid var(--omafiles-outline-variant);
+  padding: 5px 12px;
+  font-size: 0.85em;
   font-feature-settings: "tnum";
 }
 
@@ -349,11 +378,12 @@ button.omafiles-ops-button.active {
 }
 
 popover.menu > contents {
-  border-radius: 14px;
+  border-radius: 6px;
+  border: 1px solid var(--omafiles-outline-variant);
 }
 
 popover.menu modelbutton {
-  border-radius: 8px;
+  border-radius: 4px;
 }
 
 /* ---------- Quick preview ---------- */

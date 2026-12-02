@@ -2,7 +2,7 @@
 
 from gi.repository import Adw, Gdk, Gio, GLib, GObject, Gtk
 
-from omafiles import APP_ID
+from omafiles import APP_ID, APP_NAME
 from omafiles.folder_view import FolderView
 from omafiles.pathbar import PathBar
 from omafiles.sidebar import Sidebar
@@ -51,7 +51,7 @@ class Window(Adw.ApplicationWindow):
     __gtype_name__ = "OmafilesWindow"
 
     def __init__(self, app, locations=None, select=None, empty=False):
-        super().__init__(application=app, title="Omafiles")
+        super().__init__(application=app, title=APP_NAME)
         self.app = app
         self.settings = app.settings
         self.set_icon_name(APP_ID)
@@ -62,24 +62,17 @@ class Window(Adw.ApplicationWindow):
         self._op_rows = {}
 
         self.toasts = Adw.ToastOverlay()
-        self.split = Adw.OverlaySplitView(min_sidebar_width=210, max_sidebar_width=280,
+        self.split = Adw.OverlaySplitView(min_sidebar_width=176, max_sidebar_width=232,
                                           sidebar_width_fraction=0.22)
         self.toasts.set_child(self.split)
         self.set_content(self.toasts)
 
         # sidebar
-        side = Adw.ToolbarView()
+        side = Adw.ToolbarView(top_bar_style=Adw.ToolbarStyle.FLAT)
         side.add_css_class("sidebar-pane")
-        side_header = Adw.HeaderBar(show_end_title_buttons=False)
-        brand = Gtk.Box(spacing=8)
-        icon = Gtk.Image(icon_name="folder-symbolic")
-        icon.add_css_class("omafiles-brand-icon")
-        brand.append(icon)
-        title = Gtk.Label(label="Omafiles")
-        title.add_css_class("omafiles-brand")
-        brand.append(title)
-        side_header.set_title_widget(brand)
-        side.add_top_bar(side_header)
+        places = Gtk.Label(label="Places", xalign=0)
+        places.add_css_class("omafiles-places-title")
+        side.add_top_bar(Gtk.WindowHandle(child=places))
         self.sidebar = Sidebar(app)
         self.sidebar.connect("open-location", self._on_sidebar_open)
         side.set_content(self.sidebar)
@@ -89,6 +82,10 @@ class Window(Adw.ApplicationWindow):
         content = Adw.ToolbarView()
         content.add_css_class("content-pane")
         header = Adw.HeaderBar(show_start_title_buttons=False)
+        header.add_css_class("omafiles-toolbar")
+        title = Gtk.Label(label=APP_NAME)
+        title.add_css_class("omafiles-window-title")
+        header.set_title_widget(title)
         self.sidebar_button = Gtk.ToggleButton(icon_name="sidebar-show-symbolic",
                                                tooltip_text="Toggle Sidebar (F9)",
                                                focus_on_click=False)
@@ -97,8 +94,7 @@ class Window(Adw.ApplicationWindow):
                                  GObject.BindingFlags.SYNC_CREATE)
         self.sidebar_button.connect("clicked", lambda *_: self._remember_sidebar())
         header.pack_start(self.sidebar_button)
-        nav = Gtk.Box()
-        nav.add_css_class("linked")
+        nav = Gtk.Box(spacing=4)
         self.back_button = Gtk.Button(icon_name="go-previous-symbolic", tooltip_text="Back (Alt+←)",
                                       action_name="win.back", focus_on_click=False)
         self.forward_button = Gtk.Button(icon_name="go-next-symbolic",
@@ -115,10 +111,6 @@ class Window(Adw.ApplicationWindow):
         self.pathbar.connect("search-changed", self._on_search_changed)
         self.pathbar.connect("search-stopped", lambda *_: self.stop_search())
         self.pathbar.connect("drop-files", self._on_pathbar_drop)
-        clamp = Adw.Clamp(maximum_size=900, tightening_threshold=600, child=self.pathbar,
-                          hexpand=True)
-        header.set_title_widget(clamp)
-
         menu_button = Gtk.MenuButton(icon_name="open-menu-symbolic", menu_model=self._main_menu(),
                                      tooltip_text="Main Menu", primary=True, focus_on_click=False)
         header.pack_end(menu_button)
@@ -128,6 +120,9 @@ class Window(Adw.ApplicationWindow):
                                               tooltip_text="Search (Ctrl+F)", focus_on_click=False)
         self.search_button.connect("toggled", self._on_search_toggled)
         header.pack_end(self.search_button)
+        new_tab = Gtk.Button(icon_name="tab-new-symbolic", action_name="win.new-tab",
+                             tooltip_text="New Tab (Ctrl+T)", focus_on_click=False)
+        header.pack_end(new_tab)
 
         self.ops_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
         self.ops_box.set_size_request(320, -1)
@@ -140,6 +135,10 @@ class Window(Adw.ApplicationWindow):
         self.ops_button.set_child(self.ops_spinner)
         header.pack_end(self.ops_button)
         content.add_top_bar(header)
+        location_row = Gtk.Box()
+        location_row.add_css_class("omafiles-location-row")
+        location_row.append(self.pathbar)
+        content.add_top_bar(location_row)
 
         self.tabview = Adw.TabView()
         self.tabbar = Adw.TabBar(view=self.tabview, autohide=True)
@@ -157,6 +156,7 @@ class Window(Adw.ApplicationWindow):
         bp = Adw.Breakpoint.new(Adw.BreakpointCondition.parse("max-width: 640sp"))
         bp.add_setter(self.split, "collapsed", True)
         bp.add_setter(self.split, "show-sidebar", False)
+        bp.add_setter(header, "show-title", False)
         self.add_breakpoint(bp)
         self.split.set_show_sidebar(self.settings.sidebar_visible)
 
